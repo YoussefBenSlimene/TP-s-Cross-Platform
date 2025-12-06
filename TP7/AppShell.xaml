@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TP6.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:TP6.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="TP6">
+
+    <ShellContent
+        Route="MainPage"
+        Title="Accueil"
+        ContentTemplate="{DataTemplate views:MainPage}" />
+
+</Shell>
+    

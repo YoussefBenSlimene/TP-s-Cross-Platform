@@ -1,0 +1,37 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TP6.ViewModels"
+             x:Class="TP6.Views.ProfilePage"
+             Title="Profil">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" HorizontalOptions="Center">
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+            
+            <Image Source="profile_placeholder.jpg" WidthRequest="100" HeightRequest="100" />
+            <Label Text="{Binding Username}" FontSize="24" FontAttributes="Bold" />
+            <Label Text="{Binding Email}" FontSize="16" />
+            <Label Text="{Binding Phone}" FontSize="16" />
+            
+            <Button Text="Rafraîchir" Command="{Binding RefreshProfileCommand}" />
+            
+            <Label Text="Statistiques :" FontAttributes="Bold" />
+            <Label Text="{Binding NotesCount, StringFormat='• {0} notes créées'}" />
+            <Label Text="{Binding MemberDays, StringFormat='• Membre depuis {0} jours'}" />
+
+            <Label Text="Paramètres :" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <CheckBox IsChecked="{Binding NotificationsEnabled}" />
+                <Label Text="Notifications" VerticalTextAlignment="Center" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <CheckBox IsChecked="{Binding DarkModeEnabled}"/>
+                
+                <Label Text="Mode sombre" VerticalTextAlignment="Center" />
+            </HorizontalStackLayout>
+
+            <Button Text="Enregistrer" Command="{Binding GoBackCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

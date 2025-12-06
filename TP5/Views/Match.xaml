@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:FlashScore.Converters"
+             x:Class="FlashScore.Views.Match"
+             BackgroundColor="#0B0B0B">
+
+    <ContentPage.Resources>
+        <conv:GoalsToColorConverter x:Key="ColorConverter"/>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         Spacing="20">
+
+        <HorizontalStackLayout Spacing="25" Padding="10">
+            <Label Text="{Binding CurrentMatch.EquipeA}"
+                   FontSize="42"
+                   FontAttributes="Bold"
+                   TextColor="{Binding CurrentMatch, Converter={StaticResource ColorConverter}}"/>
+
+            <Label Text="{Binding CurrentMatch.GoalsA}"
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Label Text=" - "
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   TextColor="Gray"/>
+
+            <Label Text="{Binding CurrentMatch.GoalsB}"
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Label Text="{Binding CurrentMatch.EquipeB}"
+                   FontSize="42"
+                   FontAttributes="Bold"
+                   TextColor="{Binding SwappedMatch, Converter={StaticResource ColorConverter}}"/>
+        </HorizontalStackLayout>
+
+        <Label Text="LIVE"
+               FontSize="26"
+               TextColor="Red"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:Ent="clr-namespace:AfficherListeEtudiant.Models.Entities"
+             xmlns:viewModel="clr-namespace:AfficherListeEtudiant.ViewModels"
+             x:Class="AfficherListeEtudiant.Views.AffichierListeEtudiantsView"
+             
+             BackgroundColor="Black"
+         >
+    <VerticalStackLayout Margin="0,10,0,0">
+
+
+        <Border Stroke="Black" StrokeThickness="2" Margin="0,0,0,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,45,45,0" />
+            </Border.StrokeShape>
+            <HorizontalStackLayout Spacing="40" BackgroundColor="#2D2D2D">
+            
+                <VerticalStackLayout Spacing="10">
+                
+                    
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                        <Button Text="Par Nom" 
+                                Command="{Binding TrierParNomCommand}"
+                                BackgroundColor="{AppThemeBinding Light=#0078D7, Dark=#005A9E}"
+                                TextColor="White"
+                                CornerRadius="15"
+                                Padding="15"
+                                />
+
+                        <Button Text="Par Age" 
+                                Command="{Binding TrierParAgeCommand}"
+                                BackgroundColor="{AppThemeBinding Light=#0078D7, Dark=#005A9E}"
+                                TextColor="White"
+                                CornerRadius="15"
+                                Padding="15"
+                               />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+       
+
+     
+                <VerticalStackLayout Spacing="10" Margin="650,0,0,0" >
+               
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Picker 
+                                ItemsSource="{Binding Operators}"
+                                SelectedItem="{Binding SelectedOperator}"
+                                WidthRequest="80"
+                                BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#3D3D3D}"/>
+
+                        <Entry Placeholder="Âge" 
+                               Text="{Binding FilterAge}"
+                           
+                               Keyboard="Numeric"
+                               WidthRequest="10"
+                               HeightRequest="10"
+                               BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#3D3D3D}"/>
+
+                        <Button Text="Filtrer" 
+                                Command="{Binding FilterParAgeCommand}"
+                                
+                                BackgroundColor="{AppThemeBinding Light=#107C10, Dark=#0E6E0E}"
+                                TextColor="White"
+                                CornerRadius="15"
+                                Padding="15,10"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+        </HorizontalStackLayout>
+        </Border>
+        <Border Padding="10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10,10,10,10" />
+            </Border.StrokeShape>
+            <ListView ItemsSource="{Binding Etudiants}"
+                      HasUnevenRows="True"
+                      SeparatorColor="{AppThemeBinding Light=#EEEEEE, Dark=#444444}"
+                      BackgroundColor="#2D2D2D"
+                      SelectionMode="None">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="Ent:Etudiant">
+                        <ViewCell>
+                            <Grid Padding="15,12" ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Nom}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="18"
+                                           TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+
+                                    <Label Text="{Binding Prenom}" 
+                                           FontSize="16" 
+                                           TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+                                </VerticalStackLayout>
+
+                                <Frame Grid.Column="1" 
+                                       BackgroundColor="{AppThemeBinding Light=#E1F1FF, Dark=#1E3A5F}"
+                                       Padding="8,4"
+                                       CornerRadius="15">
+                                    <Label Text="{Binding Age, StringFormat='{0} ans'}" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light=#0078D7, Dark=#55A3FF}"/>
+                                </Frame>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>
